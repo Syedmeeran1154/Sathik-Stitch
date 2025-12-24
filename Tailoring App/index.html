@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sathik Tailors | Premium Stitching in West Tambaram</title>
+    
+    <link rel="icon" href="data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%234f46e5' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='6' cy='6' r='3'/%3E%3Ccircle cx='6' cy='18' r='3'/%3E%3Cline x1='20' y1='4' x2='8.12' y2='15.88'/%3E%3Cline x1='14.47' y1='14.48' x2='20' y2='20'/%3E%3Cline x1='8.12' y1='8.12' x2='12' y2='12'/%3E%3C/svg%3E">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Noto+Sans+Tamil:wght@400;500;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+
+    <style>
+        /* =========================================
+           1. CORE VARIABLES & THEME
+           ========================================= */
+        :root {
+            --bg-cream: #F9F7F2; 
+            --bg-white: #FFFFFF;
+            --primary-blue: #1E3A8A; 
+            --accent-maroon: #7F1D1D; 
+            --text-dark: #1F2937;
+            --text-gray: #4B5563;
+            --border-gold: #D4AF37;
+            
+            --font-serif: 'Playfair Display', serif;
+            --font-sans: 'Inter', sans-serif;
+            --font-tamil: 'Noto Sans Tamil', sans-serif;
+
+            --container-width: 1200px;
+            --radius: 8px;
+            --transition: all 0.3s ease;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            background-color: var(--bg-cream);
+            color: var(--text-dark);
+            font-family: var(--font-sans);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Tamil Font Override */
+        body.lang-ta, body.lang-ta h1, body.lang-ta h2, body.lang-ta h3, body.lang-ta button {
+            font-family: var(--font-tamil) !important;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: var(--font-serif);
+            color: var(--primary-blue);
+            font-weight: 700;
+            line-height: 1.2;
+        }
+
+        a { text-decoration: none; color: inherit; transition: var(--transition); }
+        ul { list-style: none; }
+        
+        .container { max-width: var(--container-width); margin: 0 auto; padding: 0 24px; }
+        .section { padding: 80px 0; position: relative; }
+
+        /* =========================================
+           2. SCISSORS LOADER (Neat Logic)
+           ========================================= */
+        #app-loader {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: var(--bg-cream); z-index: 9999;
+            display: flex; justify-content: center; align-items: center; flex-direction: column;
+            transition: opacity 0.6s ease;
+        }
+        
+        .loader-icon { width: 80px; height: 80px; color: var(--primary-blue); position: relative; }
+        
+        .scissor-blade {
+            transform-origin: center;
+            animation: cut 1s ease-in-out infinite;
+        }
+        .blade-left { animation-delay: 0s; }
+        .blade-right { animation-direction: reverse; }
+
+        @keyframes cut {
+            0% { transform: rotate(0deg); }
+            50% { transform: rotate(15deg); }
+            100% { transform: rotate(0deg); }
+        }
+
+        .loader-text {
+            margin-top: 24px; font-family: var(--font-serif); font-weight: 700;
+            font-size: 1.25rem; opacity: 0; transform: translateY(10px); color: var(--primary-blue);
+            animation: fadeUp 0.5s ease 0.3s forwards;
+        }
+        
+        @keyframes fadeUp { to { opacity: 1; transform: translateY(0); } }
+
+        /* =========================================
+           3. ANIMATION: STITCHED DIVIDERS
+           ========================================= */
+        .stitch-divider {
+            width: 100%; height: 2px; margin: 0 auto; border: none;
+            background-image: linear-gradient(to right, var(--border-gold) 50%, rgba(255,255,255,0) 0%);
+            background-position: bottom; background-size: 15px 2px; background-repeat: repeat-x;
+            opacity: 0; transform: scaleX(0); transition: transform 1.5s ease, opacity 0.5s ease;
+        }
+        .stitch-divider.visible { opacity: 0.5; transform: scaleX(1); }
+
+        /* =========================================
+           4. REDESIGNED HEADER (Buttons Moved Here)
+           ========================================= */
+        header {
+            background: var(--bg-white); padding: 20px 0;
+            position: sticky; top: 0; z-index: 100;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.03);
+        }
+        .header-content { display: flex; justify-content: space-between; align-items: center; }
+        
+        .logo {
+            font-family: var(--font-serif); font-size: 1.6rem; color: var(--primary-blue);
+            font-weight: 700; letter-spacing: -0.02em; display: flex; align-items: center; gap: 8px;
+        }
+        .logo span { color: var(--accent-maroon); font-size: 1.8rem; line-height: 0; margin-top: -4px; }
+        
+        /* New Nav Group */
+        .nav-group { display: flex; align-items: center; gap: 16px; }
+
+        .nav-btn {
+            font-size: 0.9rem; font-weight: 600; padding: 10px 20px; border-radius: 6px;
+            transition: var(--transition); white-space: nowrap; cursor: pointer;
+        }
+        .nav-btn-outline { 
+            border: 1px solid var(--primary-blue); color: var(--primary-blue); 
+        }
+        .nav-btn-outline:hover { background: var(--bg-cream); }
+        
+        .nav-btn-text { color: var(--text-gray); font-weight: 500; }
+        .nav-btn-text:hover { color: var(--primary-blue); }
+
+        .lang-switch { display: flex; gap: 4px; background: var(--bg-cream); padding: 4px; border-radius: 6px; margin-left: 8px; }
+        .lang-btn {
+            border: none; background: none; padding: 6px 10px; font-size: 0.8rem; cursor: pointer;
+            font-weight: 600; border-radius: 4px; color: var(--text-gray); transition: var(--transition);
+        }
+        .lang-btn.active { background: var(--primary-blue); color: #fff; }
+
+        /* =========================================
+           5. HERO SECTION (Fabric Sheen)
+           ========================================= */
+        .hero {
+            position: relative; padding: 100px 0 120px; overflow: hidden;
+            background: var(--bg-cream); text-align: center;
+        }
+        .hero-bg {
+            position: absolute; inset: 0; z-index: 0;
+            background: url('https://images.unsplash.com/photo-1598300042247-d088f8ab3a91?q=80&w=2000&auto=format&fit=crop');
+            background-size: cover; background-position: center; opacity: 0.15;
+        }
+        .hero-sheen {
+            position: absolute; inset: 0; z-index: 1;
+            background: linear-gradient(120deg, transparent 30%, rgba(255,255,255,0.4) 50%, transparent 70%);
+            background-size: 200% 100%; animation: fabric-sheen 6s infinite linear; pointer-events: none;
+        }
+        
+        @keyframes fabric-sheen { 0% { background-position: 100% 0; } 100% { background-position: -100% 0; } }
+
+        .hero .container { position: relative; z-index: 2; }
+        .hero h1 { font-size: 3.5rem; margin-bottom: 24px; color: var(--primary-blue); }
+        .hero p { font-size: 1.25rem; color: var(--text-gray); max-width: 600px; margin: 0 auto 40px; }
+        
+        .btn-group { display: flex; justify-content: center; gap: 16px; flex-wrap: wrap; }
+        .btn {
+            display: inline-flex; align-items: center; gap: 8px; padding: 14px 32px; font-size: 1rem;
+            font-weight: 600; border-radius: 50px; cursor: pointer; transition: var(--transition);
+            border: 2px solid transparent;
+        }
+        .btn-primary { background-color: var(--primary-blue); color: #fff; box-shadow: 0 4px 15px rgba(30, 58, 138, 0.2); }
+        .btn-primary:hover { transform: translateY(-2px); background-color: #162c6b; }
+        .btn-whatsapp { background-color: #25D366; color: white; }
+        .btn-whatsapp:hover { background-color: #1ebc57; }
+
+        /* =========================================
+           6. STORY SECTION
+           ========================================= */
+        .story-section { background: var(--bg-white); position: relative; }
+        .story-content { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+        .story-text h2 { font-size: 2.5rem; margin-bottom: 24px; color: var(--accent-maroon); }
+        .story-text p { margin-bottom: 16px; color: var(--text-gray); font-size: 1.05rem; }
+        .highlight { font-family: var(--font-serif); font-style: italic; color: var(--primary-blue); font-size: 1.2rem; margin-top: 20px; display: block; border-left: 3px solid var(--border-gold); padding-left: 16px; }
+        
+        .story-img { height: 400px; background: #eee; border-radius: 4px; overflow: hidden; position: relative; }
+        .story-img img { width: 100%; height: 100%; object-fit: cover; }
+        .story-img::after { content:''; position: absolute; inset: 10px; border: 1px solid rgba(255,255,255,0.3); pointer-events: none; }
+
+        /* =========================================
+           7. SERVICES (Stitch-on-Hover)
+           ========================================= */
+        .section-header { text-align: center; margin-bottom: 60px; }
+        .section-header h2 { font-size: 2.5rem; margin-bottom: 12px; }
+        .section-header p { color: var(--accent-maroon); font-weight: 600; text-transform: uppercase; letter-spacing: 0.1em; font-size: 0.9rem; }
+
+        .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; }
+        
+        .service-card {
+            background: var(--bg-white); border: 1px solid transparent; 
+            position: relative; transition: var(--transition); cursor: default;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.02);
+        }
+        
+        /* The "Invisible" Stitch Border */
+        .service-card::before {
+            content: ''; position: absolute; inset: 0;
+            border: 2px dashed var(--border-gold);
+            opacity: 0; transform: scale(0.95); transition: all 0.5s ease; pointer-events: none; z-index: 1;
+        }
+        
+        @media (hover: hover) {
+            .service-card:hover { transform: translateY(-5px); box-shadow: 0 15px 30px rgba(0,0,0,0.05); }
+            .service-card:hover::before { opacity: 1; transform: scale(1); border-color: var(--primary-blue); }
+        }
+
+        .card-img { height: 250px; background: #e5e5e5; overflow: hidden; position: relative; z-index: 0; }
+        .card-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.8s ease; }
+        .service-card:hover .card-img img { transform: scale(1.05); }
+
+        .card-content { padding: 24px; text-align: center; position: relative; z-index: 2; background: var(--bg-white); }
+        .card-content h3 { font-size: 1.4rem; margin-bottom: 8px; color: var(--primary-blue); }
+        .card-content p { font-size: 0.95rem; color: var(--text-gray); }
+
+        /* =========================================
+           8. CUSTOM DESIGN
+           ========================================= */
+        .custom-design { background-color: var(--primary-blue); color: #fff; text-align: center; }
+        .custom-design h2 { color: #fff; margin-bottom: 16px; }
+        .custom-design p { color: rgba(255,255,255,0.8); font-size: 1.1rem; max-width: 600px; margin: 0 auto 32px; }
+        .custom-design .btn-outline { border-color: #fff; color: #fff; }
+        .custom-design .btn-outline:hover { background-color: #fff; color: var(--primary-blue); }
+
+        /* =========================================
+           9. CONTACT
+           ========================================= */
+        .contact-wrapper {
+            display: grid; grid-template-columns: 1fr 1fr; gap: 40px; background: var(--bg-white);
+            padding: 40px; border-radius: var(--radius); box-shadow: 0 4px 20px rgba(0,0,0,0.03);
+        }
+        .info-item { margin-bottom: 24px; }
+        .info-item h4 { font-size: 1.1rem; margin-bottom: 8px; color: var(--accent-maroon); font-family: var(--font-sans); text-transform: uppercase; letter-spacing: 0.05em; }
+        .info-item p { font-size: 1.1rem; color: var(--text-dark); }
+        iframe { width: 100%; height: 100%; border-radius: var(--radius); min-height: 300px; border:none; }
+
+        footer { background: #1a1a1a; color: rgba(255,255,255,0.6); padding: 60px 0 20px; text-align: center; font-size: 0.9rem; }
+        .footer-logo { font-family: var(--font-serif); font-size: 1.5rem; color: #fff; margin-bottom: 16px; display: inline-block; }
+
+        /* =========================================
+           RESPONSIVE & ANIMATION UTILS
+           ========================================= */
+        @media (max-width: 900px) {
+            .header-content { flex-direction: column; gap: 16px; }
+            .nav-group { width: 100%; justify-content: center; flex-wrap: wrap; }
+            .hero h1 { font-size: 2.5rem; }
+            .story-content { grid-template-columns: 1fr; gap: 30px; }
+            .contact-wrapper { grid-template-columns: 1fr; }
+        }
+
+        .fade-in { opacity: 0; transform: translateY(20px); transition: opacity 0.8s ease, transform 0.8s ease; }
+        .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, ::before, ::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+            .hero-sheen { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="app-loader">
+        <div class="loader-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="6" cy="6" r="3" />
+                <circle cx="6" cy="18" r="3" />
+                <line x1="20" y1="4" x2="8.12" y2="15.88" class="scissor-blade blade-left" />
+                <line x1="14.47" y1="14.48" x2="20" y2="20" class="scissor-blade blade-right" />
+                <line x1="8.12" y1="8.12" x2="12" y2="12" />
+            </svg>
+        </div>
+        <div class="loader-text">Sathik Tailors</div>
+    </div>
+
+    <header>
+        <div class="container header-content">
+            <div class="logo">
+                <span>✂</span> Sathik Tailors
+            </div>
+            
+            <div class="nav-group">
+                <a href="tailor.html?role=customer" class="nav-btn nav-btn-outline" data-i18n="track_order">Track Order</a>
+                <a href="tailor.html" class="nav-btn nav-btn-text" data-i18n="tailor_login">Tailor Login</a>
+                <div class="lang-switch">
+                    <button class="lang-btn active" onclick="switchLang('en')">ENG</button>
+                    <button class="lang-btn" onclick="switchLang('ta')">தமிழ்</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="hero-bg"></div>
+        <div class="hero-sheen"></div> 
+        <div class="container">
+            <h1 data-i18n="hero_title" class="fade-in">Perfect Fit. Timeless Style.</h1>
+            <p data-i18n="hero_sub" class="fade-in">Experience the art of handcrafted tailoring in West Tambaram. Providing quality stitching since 2000 (25+ Years Experience).</p>
+            <div class="btn-group fade-in">
+                <a href="tel:+919710003597" class="btn btn-primary">
+                    <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                    <span data-i18n="call_now">Call Now</span>
+                </a>
+                <a href="https://wa.me/919710003597?text=Hi%20Sathik%20Tailors,%20I%20want%20to%20know%20about..." class="btn btn-whatsapp">
+                    <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
+                    WhatsApp
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <div class="container"><hr class="stitch-divider"></div>
+
+    <section class="section story-section">
+        <div class="container story-content">
+            <div class="story-text fade-in">
+                <span style="color:var(--text-gray); text-transform:uppercase; letter-spacing:2px; font-size:0.8rem; display:block; margin-bottom:10px;">About Us</span>
+                <h2 data-i18n="story_title">More Than Just Stitching</h2>
+                <p data-i18n="story_p1">For over 25 years, Sathik Tailors has been the go-to destination for West Tambaram residents who value precision.</p>
+                <p data-i18n="story_p2">In a world of ready-made garments, we believe in the power of the perfect fit. Every cut is calculated, every stitch is deliberate, and every customer is treated like family.</p>
+                <span class="highlight" data-i18n="story_highlight">"Bring us your fabric, and we will give it life."</span>
+            </div>
+            <div class="story-img fade-in">
+                <img src="/images/tailor.jpg" alt="Tailoring Craftsmanship">
+            </div>
+        </div>
+    </section>
+
+    <div class="container"><hr class="stitch-divider"></div>
+
+    <section class="section">
+        <div class="container">
+            <div class="section-header fade-in">
+                <p data-i18n="services_subtitle">Our Expertise</p>
+                <h2 data-i18n="services_title">Services We Offer</h2>
+            </div>
+            <div class="services-grid">
+                <div class="service-card fade-in">
+                    <div class="card-img"><img src="/images/shirt.jpg" alt="Shirt"></div>
+                    <div class="card-content">
+                        <h3 data-i18n="srv_shirt">Shirt Stitching</h3>
+                        <p data-i18n="srv_shirt_desc">Crisp collars, perfect cuffs, and a fit that commands respect.</p>
+                    </div>
+                </div>
+                <div class="service-card fade-in">
+                    <div class="card-img"><img src="/images/pant.png" alt="Pant"></div>
+                    <div class="card-content">
+                        <h3 data-i18n="srv_pant">Formal Pants</h3>
+                        <p data-i18n="srv_pant_desc">Comfortable waistlines and sharp creases for daily wear.</p>
+                    </div>
+                </div>
+                <div class="service-card fade-in">
+                    <div class="card-img"><img src="/images/jacket.jpg" alt="Jacket"></div>
+                    <div class="card-content">
+                        <h3 data-i18n="srv_jacket">Custom Jackets</h3>
+                        <p data-i18n="srv_jacket_desc">Designer jackets stitched to your exact style and measurements.</p>
+                    </div>
+                </div>
+                <div class="service-card fade-in">
+                    <div class="card-img"><img src="/images/kurti.png" alt="Kurti"></div>
+                    <div class="card-content">
+                        <h3 data-i18n="srv_kurti">Kurtis & Blouses</h3>
+                        <p data-i18n="srv_kurti_desc">Traditional elegance tailored with modern precision.</p>
+                    </div>
+                </div>
+                <div class="service-card fade-in">
+                    <div class="card-img"><img src="/images/alteration.jpg" alt="Alteration"></div>
+                    <div class="card-content">
+                        <h3 data-i18n="srv_alter">Alterations</h3>
+                        <p data-i18n="srv_alter_desc">Don't throw it away. We make old clothes fit like new.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="container"><hr class="stitch-divider"></div>
+
+    <section class="section custom-design">
+        <div class="container fade-in">
+            <h2 data-i18n="custom_title">Have a Design in Mind?</h2>
+            <p data-i18n="custom_desc">Whether it's a photo from the internet or a sketch in your notebook, bring it to us. We specialize in turning your unique ideas into wearable reality.</p>
+            <a href="https://wa.me/919710003597" class="btn btn-outline" data-i18n="send_photo">Send Us a Photo</a>
+        </div>
+    </section>
+
+    <section class="section" style="background: var(--bg-cream);">
+        <div class="container">
+            <div class="section-header">
+                <h2 data-i18n="visit_title">Visit Our Shop</h2>
+                <p data-i18n="visit_sub">We prefer meeting you in person to take exact measurements.</p>
+            </div>
+            
+            <div class="contact-wrapper fade-in">
+                <div class="contact-info">
+                    <div class="info-item">
+                        <h4 data-i18n="lbl_address">Address</h4>
+                        <p>Sathik Tailors<br>Ranganathapuram 6th Street,<br>West Tambaram, Chennai-45.</p>
+                    </div>
+                    <div class="info-item">
+                        <h4 data-i18n="lbl_phone">Phone</h4>
+                        <p><a href="tel:+919710003597">9710003597</a></p>
+                    </div>
+                    <div class="info-item">
+                        <h4 data-i18n="lbl_hours">Hours</h4>
+                        <p>Mon - Sat: 9:00 AM - 10:00 PM<br>Sunday: 9:00 AM - 7:00 PM</p>
+                    </div>
+                    <div style="margin-top: 32px;">
+                        <a href="tel:+919710003597" class="btn btn-primary" style="margin-right: 10px;" data-i18n="call_now">Call Now</a>
+                    </div>
+                </div>
+                <div class="map-container">
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3888.667232349185!2d80.11974727489506!3d12.929064987382434!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a525f77da8c1b77%3A0xc66c1e95b306443c!2sWest%20Tambaram%2C%20Tambaram%2C%20Chennai%2C%20Tamil%20Nadu!5e0!3m2!1sen!2sin!4v1703666000000!5m2!1sen!2sin" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <span class="footer-logo">Sathik Tailors</span>
+            <p>Ranganathapuram 6th Street, West Tambaram, Chennai-45</p>
+            <p style="margin-top: 10px; color: #444;">© 2026 Sathik Tailors. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // 1. Translations
+        const translations = {
+            en: {
+                track_order: "Track Order",
+                tailor_login: "Tailor Login",
+                hero_title: "Perfect Fit. Timeless Style.",
+                hero_sub: "Experience the art of handcrafted tailoring in West Tambaram. Providing quality stitching since 2000 (25+ Years Experience).",
+                call_now: "Call Now",
+                story_title: "More Than Just Stitching",
+                story_p1: "For over 25 years, Sathik Tailors has been the go-to destination for West Tambaram residents who value precision.",
+                story_p2: "In a world of ready-made garments, we believe in the power of the perfect fit. Every cut is calculated, every stitch is deliberate, and every customer is treated like family.",
+                story_highlight: "\"Bring us your fabric, and we will give it life.\"",
+                services_subtitle: "Our Expertise",
+                services_title: "Services We Offer",
+                srv_shirt: "Shirt Stitching",
+                srv_shirt_desc: "Crisp collars, perfect cuffs, and a fit that commands respect.",
+                srv_pant: "Formal Pants",
+                srv_pant_desc: "Comfortable waistlines and sharp creases for daily wear.",
+                srv_jacket: "Custom Jackets",
+                srv_jacket_desc: "Designer jackets stitched to your exact style and measurements.",
+                srv_kurti: "Kurtis & Blouses",
+                srv_kurti_desc: "Traditional elegance tailored with modern precision.",
+                srv_alter: "Alterations",
+                srv_alter_desc: "Don't throw it away. We make old clothes fit like new.",
+                custom_title: "Have a Design in Mind?",
+                custom_desc: "Whether it's a photo from the internet or a sketch in your notebook, bring it to us. We specialize in turning your unique ideas into wearable reality.",
+                send_photo: "Send Us a Photo",
+                visit_title: "Visit Our Shop",
+                visit_sub: "We prefer meeting you in person to take exact measurements.",
+                lbl_address: "Address",
+                lbl_phone: "Phone",
+                lbl_hours: "Hours"
+            },
+            ta: {
+                track_order: "ஆர்டரை கண்காணிக்க",
+                tailor_login: "தையல்காரர் உள்நுழைவு",
+                hero_title: "கச்சிதமான பொருத்தம். காலத்தால் அழியாத நேர்த்தி.",
+                hero_sub: "மேற்கு தாம்பரத்தில் சிறந்த தையல் கலை அனுபவம். 2000 ஆம் ஆண்டு முதல் (25+ ஆண்டுகள்) தரமான சேவை.",
+                call_now: "அழைக்க",
+                story_title: "வெறும் தையல் மட்டுமல்ல",
+                story_p1: "25 ஆண்டுகளுக்கும் மேலாக, மேற்கு தாம்பரத்தில் துல்லியமான தையலுக்கு சாதிக் டெய்லர்ஸ் ஒரு சிறந்த இடமாக உள்ளது.",
+                story_p2: "ரெடிமேட் உலகில், கச்சிதமான அளவின் முக்கியத்துவத்தை நாங்கள் நம்புகிறோம். ஒவ்வொரு வெட்டும் கவனமாக கணக்கிடப்பட்டு, ஒவ்வொரு வாடிக்கையாளரும் குடும்பமாக நடத்தப்படுகிறார்கள்.",
+                story_highlight: "\"உங்கள் துணியை கொண்டு வாருங்கள், நாங்கள் அதற்கு உயிர் கொடுக்கிறோம்.\"",
+                services_subtitle: "எங்கள் சேவைகள்",
+                services_title: "நாங்கள் வழங்கும் சேவைகள்",
+                srv_shirt: "சட்டை தையல்",
+                srv_shirt_desc: "சிறந்த காலர்கள் மற்றும் கச்சிதமான பொருத்தம்.",
+                srv_pant: "பேன்ட் தையல்",
+                srv_pant_desc: "தினசரி பயன்பாட்டிற்கு ஏற்ற வசதியான தையல்.",
+                srv_jacket: "டிசைனர் ஜாக்கெட்டுகள்",
+                srv_jacket_desc: "உங்கள் பாணிக்கும் அளவுக்கும் ஏற்ற டிசைனர் ஜாக்கெட்டுகள்.",
+                srv_kurti: "சுடிதார் & பிளவுஸ்",
+                srv_kurti_desc: "நவீன துல்லியத்துடன் பாரம்பரிய அழகு.",
+                srv_alter: "ஆல்ட்ரேஷன் வேலைகள்",
+                srv_alter_desc: "பழைய துணிகளை புதியது போல் மாற்றித் தருகிறோம்.",
+                custom_title: "சொந்த டிசைன் இருக்கிறதா?",
+                custom_desc: "இணையத்தில் பார்த்த படமோ அல்லது உங்கள் கற்பனையோ, அதை எங்களிடம் கொண்டு வாருங்கள். உங்கள் தனித்துவமான ஆசையை நாங்கள் நிறைவேற்றுவோம்.",
+                send_photo: "புகைப்படத்தை அனுப்புங்கள்",
+                visit_title: "எங்கள் கடைக்கு வாருங்கள்",
+                visit_sub: "துல்லியமான அளவுகளை எடுக்க நேரில் சந்திப்பதே சிறந்தது.",
+                lbl_address: "முகவரி",
+                lbl_phone: "தொலைபேசி",
+                lbl_hours: "நேரம்"
+            }
+        };
+
+        function switchLang(lang) {
+            document.body.className = lang === 'ta' ? 'lang-ta' : '';
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if(translations[lang][key]) el.innerText = translations[lang][key];
+            });
+            document.querySelectorAll('.lang-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+        }
+
+        // 2. Loading Animation (Scissors Logic)
+        window.addEventListener('load', () => {
+            const loader = document.getElementById('app-loader');
+            setTimeout(() => {
+                loader.style.opacity = '0';
+                setTimeout(() => loader.style.display = 'none', 600);
+            }, 1500);
+        });
+
+        // 3. Scroll Animation (Intersection Observer)
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if(entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.15 });
+
+        // Observe fade-in elements
+        document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+        
+        // Observe stitched dividers
+        document.querySelectorAll('.stitch-divider').forEach(el => observer.observe(el));
+    </script>
+</body>
+</html>
